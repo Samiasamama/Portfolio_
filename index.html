@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sharmin Akter Samia - Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Poppins", sans-serif; }
+    body { scroll-behavior: smooth; background-color: #fff; color: #29323c; }
+    a { text-decoration: none; color: inherit; }
+    .container { width: 90%; max-width: 1200px; margin: auto; }
+
+    /* Header */
+    #header { width: 100%; position: fixed; top: 0; left: 0; background: rgba(41,50,60,0.9); z-index: 1000; backdrop-filter: blur(6px); }
+    .nav-bar { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+    .brand h1 { font-size: 1.5rem; color: white; letter-spacing: 2px; }
+    .brand span { color: #00aaff; }
+    .nav-list ul { list-style: none; display: flex; gap: 20px; }
+    .nav-list ul li a { color: white; font-weight: 500; transition: 0.3s; }
+    .nav-list ul li a:hover { color: #00aaff; }
+
+    /* Hero */
+    #hero { height: 100vh; display: flex; align-items: center; justify-content: flex-start; background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1484417894907-623942c8ee29?ixlib=rb-4.1.0&auto=format&fit=crop&q=80&w=3432'); background-size: cover; background-position: center; color: white; overflow: hidden; padding: 0 5%; }
+    .hero-content { max-width: 600px; }
+    .hero-content h1 { font-size: 2.5rem; margin: 10px 0; opacity: 0; transform: translateY(30px); animation: fadeUp 1s ease forwards; }
+    .hero-content h1:nth-child(1) { animation-delay: 0.5s; }
+    .hero-content h1:nth-child(2) { animation-delay: 1s; }
+    .hero-content h1:nth-child(3) { animation-delay: 1.5s; }
+    #hero .cta { display: inline-block; background: #00aaff; color: white; padding: 12px 25px; margin-top: 20px; border-radius: 25px; transition: 0.3s; opacity: 0; animation: fadeIn 1s ease forwards; animation-delay: 2.3s; }
+    #hero .cta:hover { background: #0088cc; }
+
+    /* Language / Tool Train */
+    #skills { background: #eef6ff; padding: 40px 0; overflow: hidden; }
+    .skill-track { display: flex; width: max-content; animation: slideSkills 20s linear infinite; gap: 50px; }
+    .skill-track img, .skill-track i { width: 60px; height: 60px; font-size: 2rem; color: #00aaff; }
+    .skill-container { display: flex; justify-content: center; align-items: center; overflow: hidden; }
+
+    @keyframes slideSkills { 0% { transform: translateX(100%);} 100% { transform: translateX(-100%);} }
+
+    /* Section Titles */
+    .section-title { text-align: left; margin-bottom: 40px; font-size: 2.2rem; color: #29323c; border-left: 5px solid #00aaff; padding-left: 10px; }
+
+    /* Education Section */
+    #education, #training { background-color: #f9f9f9; padding: 100px 0; }
+    .edu-timeline, .training-timeline { display: flex; flex-direction: column; gap: 30px; max-width: 900px; margin: 0 auto; padding: 0 20px; }
+    .edu-item, .training-item { display: flex; align-items: flex-start; gap: 20px; position: relative; padding-left: 30px; border-left: 3px solid #00aaff; opacity: 0; transform: translateX(-40px); animation: slideIn 1s ease forwards; }
+    .edu-item:nth-child(1), .training-item:nth-child(1) { animation-delay: 0.4s; }
+    .edu-item:nth-child(2), .training-item:nth-child(2) { animation-delay: 0.8s; }
+    .edu-item:nth-child(3), .training-item:nth-child(3) { animation-delay: 1.2s; }
+    .edu-item::before, .training-item::before { content: ""; position: absolute; left: -9px; top: 5px; width: 15px; height: 15px; background-color: #00aaff; border-radius: 50%; }
+    .edu-year, .training-year { min-width: 60px; font-weight: bold; color: #00aaff; font-size: 1.2rem; }
+    .edu-content h2, .training-content h2 { margin: 0; font-size: 1.1rem; color: #222; }
+    .edu-content p, .training-content p { margin: 3px 0; font-size: 0.95rem; color: #444; }
+
+    /* Projects Section */
+    #projects { background-color: #fff; padding: 100px 0; }
+    .project-item { display: flex; flex-wrap: wrap; gap: 20px; background: #eef6ff; padding: 25px; margin-bottom: 20px; border-radius: 10px; border-left: 5px solid #00aaff; transition: transform 0.3s ease; opacity: 0; transform: translateY(20px); animation: fadeSlideUp 1s ease forwards; }
+    .project-item:nth-child(1) { animation-delay: 0.7s; }
+    .project-item:hover { transform: translateY(-5px); }
+    .project-info { flex: 1; }
+    .project-info h1 { font-size: 1.3rem; color: #222; margin-bottom:10px; }
+    .project-info p { font-size: 0.95rem; color: #444; margin-bottom:10px; }
+    .project-info .cta { background:#00aaff; color:white; padding:10px 20px; border-radius:25px; font-size:0.9rem; }
+    .project-image { flex: 1; display:flex; justify-content:center; align-items:center; }
+    .project-image img { width: 200px; border-radius:10px; }
+
+    /* Contact Section */
+    #contact { background-color: #f9f9f9; padding: 100px 0; }
+    .contact-items { display: flex; flex-direction: column; gap: 25px; max-width: 900px; margin: 0 auto; padding: 0 20px; }
+    .contact-item { display: flex; align-items: center; background: #eef6ff; padding: 20px; border-radius: 10px; border-left: 5px solid #00aaff; gap: 15px; opacity: 0; transform: translateX(-50px); transition: transform 0.5s ease, opacity 0.5s ease; }
+    .contact-item.show { opacity: 1; transform: translateX(0); }
+    .contact-item i { color: #00aaff; font-size: 1.5rem; min-width: 30px; text-align: center; }
+    .contact-info h1 { font-size: 1.1rem; color: #222; }
+    .contact-info h2 a { color: #00aaff; }
+
+    /* Footer */
+    #footer { background: #29323c; color: white; padding: 40px 0; text-align: center; }
+    #footer h1 { font-size: 1.5rem; }
+    #footer span { color: #00aaff; }
+
+    /* Animations */
+    @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+    @keyframes fadeUp { from {opacity:0; transform:translateY(30px);} to {opacity:1; transform:translateY(0);} }
+    @keyframes slideIn { from {opacity:0; transform:translateX(-40px);} to {opacity:1; transform:translateX(0);} }
+    @keyframes fadeSlideUp { from {opacity:0; transform:translateY(40px);} to {opacity:1; transform:translateY(0);} }
+
+
+.project-item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-bottom: 50px;
+  align-items: center;
+}
+
+.project-item.reverse {
+  flex-direction: row-reverse;
+}
+
+.project-left,
+.project-right {
+  flex: 1;
+  min-width: 280px;
+}
+
+.project-left h2,
+.project-right h2 {
+  font-size: 1.5rem;
+  color: #29323c;
+  margin-bottom: 10px;
+}
+
+.project-left p,
+.project-right p {
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 8px;
+}
+
+.project-img-container {
+  background-color: white;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.project-img-container img {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 10px;
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+  .project-item,
+  .project-item.reverse {
+    flex-direction: column;
+  }
+  .project-img-container img {
+    max-width: 100%;
+  }
+}
+
+.project-img-container img {
+  width: 700px;
+  max-width: 350px; /* set a consistent max width */
+  height: 500px; /* maintain aspect ratio */
+  object-fit: cover; /* ensures image fills container nicely */
+  border-radius: 10px;
+}
+
+
+
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <section id="header">
+    <div class="header container">
+      <div class="nav-bar">
+        <div class="brand">
+          <a href="#hero"><h1><span>S</span>harmin <span>A</span>kter <span>S</span>amia</h1></a>
+        </div>
+        <div class="nav-list">
+          <ul>
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#training">Training</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hero Section -->
+  <section id="hero">
+    <div class="hero container">
+      <div class="hero-content">
+        <h1><i class="fas fa-hand-wave"></i> Hello,</h1>
+        <h1>I'm</h1>
+        <h1>Sharmin Akter Samia</h1>
+        <a href="#projects" class="cta">See My Work</a>
+        <a href="assets/pdf/SharminAkterSamiaCV.pdf" download class="cta" style="background-color:white; color:#00aaff; margin-left:10px;">Download My CV</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills / Tools Train (Colorful Icons) -->
+<section id="skills">
+  <div class="skill-container">
+    <div class="skill-track">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++" title="C++">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java" title="Java">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" alt="C#" title="C#">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kotlin/kotlin-original.svg" alt="Kotlin" title="Kotlin">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" alt="Android Studio" title="Android Studio">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/oracle/oracle-original.svg" alt="Oracle" title="Oracle">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL" title="MySQL">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" alt="PHP" title="PHP">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5" title="HTML5">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3" title="CSS3">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="VS Code" title="VS Code">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/visualstudio/visualstudio-plain.svg" alt="Visual Studio" title="Visual Studio">
+    </div>
+  </div>
+</section>
+
+
+  <!-- Education Section -->
+  <section id="education">
+    <div class="education container">
+      <h1 class="section-title">Education</h1>
+      <div class="edu-timeline">
+        <div class="edu-item">
+          <div class="edu-year">BSc</div>
+          <div class="edu-content">
+            <h2>American International University - Bangladesh (AIUB)</h2>
+            <p>Department of Computer Science and Engineering</p>
+            <p><strong>Status:</strong> Running</p>
+          </div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-year">HSC</div>
+          <div class="edu-content">
+            <h2>Shaheed Police Smrity College (SPSC)</h2>
+            <p><strong>GPA:</strong> 5.00</p>
+          </div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-year">SSC</div>
+          <div class="edu-content">
+            <h2>Monipur High School and College</h2>
+            <p><strong>GPA:</strong> 5.00</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Training Section -->
+  <section id="training">
+    <div class="training container">
+      <h1 class="section-title">Professional Training</h1>
+      <div class="training-timeline">
+        <div class="training-item">
+          <div class="training-year">2025</div>
+          <div class="training-content">
+            <h2>SQA Course - Ostad Platform (Online)</h2>
+            <p><strong>Duration:</strong> 5 Months</p>
+            <p><strong>Status:</strong> Running</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+  <div class="projects container">
+    <h1 class="section-title">Recent Projects</h1>
+
+    <!-- Project 1 -->
+    <div class="project-item">
+      <div class="project-left">
+        <h2>Mobile App</h2>
+        <p><strong>Details:</strong> A feature-rich mobile application for managing user tasks efficiently. Smooth navigation, responsive UI, and optimized performance.</p>
+        <p><strong>Duration:</strong> 3 Months</p>
+        <p><strong>Tools & Technologies:</strong> Kotlin, Android Studio, Room Database, Fragments, Toast, Git</p>
+        <p><strong>Features:</strong> Offline storage, Interactive UI, Notifications</p>
+      </div>
+      <div class="project-right">
+        <div class="project-img-container">
+          <img src="assets/img/foodapp.jpg" alt="Mobile App Project">
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 2 -->
+    <div class="project-item reverse">
+      <div class="project-left">
+        <div class="project-img-container">
+          <img src="assets/img/indoor.jpeg" alt="Indoor Playground System">
+        </div>
+      </div>
+      <div class="project-right">
+        <h2>Indoor Playground Management System</h2>
+        <p><strong>Details:</strong> A web-based system to manage indoor playground operations, customer bookings, and activity schedules.</p>
+        <p><strong>Duration:</strong> 4 Months</p>
+        <p><strong>Tools & Technologies:</strong> PHP, HTML, CSS, JavaScript, Oracle 10g, Git</p>
+        <p><strong>Features:</strong> User management, Booking system, Reports, Responsive design</p>
+      </div>
+    </div>
+
+    <!-- Project 3 -->
+    <div class="project-item">
+      <div class="project-left">
+        <h2>Food Cart System</h2>
+        <p><strong>Details:</strong> A desktop application for managing food cart orders, inventory, and sales. Provides real-time updates and easy reporting.</p>
+        <p><strong>Duration:</strong> 2 Months</p>
+        <p><strong>Tools & Technologies:</strong> C#, WinForms, MS SQL Server, Git</p>
+        <p><strong>Features:</strong> Inventory management, Order tracking, Sales analytics</p>
+      </div>
+      <div class="project-right">
+        <div class="project-img-container">
+          <img src="https://code-projects.org/wp-content/uploads/2019/10/Screenshot-98.png" alt="Food Cart System">
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 4 -->
+    <div class="project-item reverse">
+      <div class="project-left">
+        <div class="project-img-container">
+          <img src="https://saultstemarie.ca/wp-content/uploads/2025/09/Subtitle-3.png" alt="City Corporation System">
+        </div>
+      </div>
+      <div class="project-right">
+        <h2>City Corporation Management System</h2>
+        <p><strong>Details:</strong> A comprehensive web application for managing city corporation services including residents, billing, and complaints.</p>
+        <p><strong>Duration:</strong> 5 Months</p>
+        <p><strong>Tools & Technologies:</strong> PHP, HTML, CSS, JavaScript, MySQL, XAMPP, Git</p>
+        <p><strong>Features:</strong> Citizen management, Billing system, Complaint tracking, Reports</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="contact container">
+      <h1 class="section-title">Contact Info</h1>
+      <div class="contact-items">
+        <div class="contact-item"><i class="fas fa-phone"></i><div class="contact-info"><h1>Phone</h1><h2>01400551001</h2></div></div>
+        <div class="contact-item"><i class="fas fa-envelope"></i><div class="contact-info"><h1>Email</h1><h2><a href="mailto:sharminaktersamia56@gmail.com">sharminaktersamia56@gmail.com</a></h2></div></div>
+        <div class="contact-item"><i class="fab fa-linkedin"></i><div class="contact-info"><h1>LinkedIn</h1><h2><a href="https://linkedin.com/in/sharmin-akter-samia-3aa870328" target="_blank">linkedin.com/in/sharmin-akter-samia-3aa870328</a></h2></div></div>
+        <div class="contact-item"><i class="fab fa-github"></i><div class="contact-info"><h1>GitHub</h1><h2><a href="https://github.com/Samiasamama" target="_blank">github.com/Samiasamama</a></h2></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <section id="footer">
+    <div class="footer container">
+      <div class="brand"><h1><span>S</span>harmin <span>A</span>kter <span>S</span>amia</h1></div>
+      <h2>Mobile App & Kotlin Developer</h2>
+      <p>Copyright © 2025 Sharmin Akter Samia. All rights reserved.</p>
+    </div>
+  </section>
+
+  <script>
+    // Animate timeline and contact items
+    window.addEventListener("load", () => {
+      const timelineItems = document.querySelectorAll(".edu-item, .training-item");
+      timelineItems.forEach((item, index) => setTimeout(() => item.style.opacity = 1, 400*index));
+
+      const contactItems = document.querySelectorAll(".contact-item");
+      contactItems.forEach((item, index) => setTimeout(() => item.classList.add("show"), 400*index));
+    });
+  </script>
+
+</body>
+</html>
